@@ -134,6 +134,25 @@ add("10-oops","破功","Oops, it's ok","shake",
     +eye_arc_up(24)+eye_open(40)+cheeks(.65)+m_open_tongue()+sweat(60,30)+bow(8),
     "「还是喝了」反馈页（不惩罚，配文：没关系）/ 自嘲类短视频")
 
+
+def check(x,y): return f'<circle cx="{x}" cy="{y}" r="6" fill="{MINT}"/><path d="M{x-3} {y} L{x-0.6} {y+2.6} L{x+3.4} {y-2.6}" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+def mug(x,y,s=1):
+    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-6 -6 H6 V5 Q6 9 2 9 H-2 Q-6 9 -6 5Z" fill="#fff" stroke="#E6C9A0" stroke-width=".9"/>'
+            f'<path d="M6 -3 Q10.5 -3 10.5 1 Q10.5 5 6 4" stroke="#E6C9A0" stroke-width="1.6" fill="none"/>'
+            f'<ellipse cx="0" cy="-5.5" rx="5.4" ry="1.4" fill="{TEA}"/>'
+            f'<path d="M-2 -10 Q-4 -13 -2 -16 M2 -10 Q0 -13 2 -16" stroke="#D9CFCF" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>')
+def blanket(): return (f'<path d="M8 53 Q32 45 56 53 Q60 59 50 60 Q32 63 14 60 Q4 59 8 53Z" fill="#CFEAE3"/><path d="M8 53 Q32 45 56 53" stroke="#98D8C8" stroke-width="2" fill="none"/>'
+                       f'<path d="M22 53 Q24 57 21 60 M38 52 Q40 57 37 61" stroke="#B5DDD2" stroke-width="1.2" fill="none" stroke-linecap="round"/>')
+
+add("11-resisted","忍住了","Resisted it","slow",
+    shadow()+ears(12)+body()+feet()+arm(25,47,60,4.5)+arm(39,47,-60,4.5)
+    +eye_closed_d(24)+eye_closed_d(40)+cheeks(.7)+m_smile(4.5,4)+check(61,6)+spark(7,14,3,YEL)+bow(),
+    "冲动过去后的放松 / 「渴望像浪一样会过去」收尾镜头 / 紧接 03 忍住 之后")
+add("12-cozy","舒服","Cozy","breathe",
+    shadow()+ears_droop()+body(25,21,37)+feet()+blanket()+mug(56,47,.75)+arm(50,50,-70,4)
+    +eye_arc_down(24)+eye_arc_down(40)+cheeks(.75)+m_smile(4,3.5)+heart(8,14,.9)+bow(10,14),
+    "睡前放松 / 睡眠达标结算 / Threads 夜间「今天也不错」")
+
 def svg(i,motion,inner,size=128,animate=True):
     o,c=anim(motion if animate else "none")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 76 76" width="{size}" height="{size}">'
@@ -145,7 +164,7 @@ for i,zh,en,motion,inner,use in E:
     open(f"svg/pet-{i}-static.svg","w").write(svg(i,motion,inner,animate=False))
 
 # contact sheet
-cw,ch=210,236; cols=5; rows=2
+cw,ch=210,236; cols=6; rows=2
 cells=[]
 for n,(i,zh,en,motion,inner,use) in enumerate(E):
     x=(n%cols)*cw; y=(n//cols)*ch
@@ -155,18 +174,33 @@ for n,(i,zh,en,motion,inner,use) in enumerate(E):
       f'<text x="{cw/2}" y="224" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="12" fill="#a08a8a">{en}</text></g>')
 SW,SH=cw*cols,ch*rows+72
 open("pet-expressions-sheet.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SW} {SH}" width="{SW}" height="{SH}"><rect width="{SW}" height="{SH}" fill="#FFE4E1"/>'
-  f'<text x="16" y="34" font-family="Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#7a5a5a">Pet 表情/动作 v1 · 清新日系 (C)</text>'
+  f'<text x="16" y="34" font-family="Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#7a5a5a">Pet 表情/动作 v1 · 12 个 · 清新日系 (C)</text>'
   f'<g transform="translate(0 48)">{"".join(cells)}</g></svg>')
 
 # usage doc
 rows="\n".join(f"| {i[:2]} | {zh} | {en} | `svg/pet-{i}.svg` | {use} |" for i,zh,en,m,inn,use in E)
 open("README.md","w").write(f"""# Pet 表情/动作集 v1（清新日系 C）
 
-沿用 Pet v2 的身体、耳朵、蝴蝶结与配色（柔粉 {BODY} / 薄荷 {MINT} / 米白 {HL}），10 个情绪覆盖：纠结、忍住、得意、犯懒，以及呼吸、开心、熬夜、求夸、破功。
+沿用 Pet v2 的身体、耳朵、蝴蝶结与配色（柔粉 {BODY} / 薄荷 {MINT} / 米白 {HL}），12 个情绪覆盖：纠结、忍住、忍住了（结果）、得意、犯懒，以及呼吸、开心、熬夜、舒服、求夸、破功。
 
 | # | 中文 | English | 文件 | 用途 |
 |---|------|---------|------|------|
 {rows}
+
+## 与 Echo 人设文档的对应
+| Echo 清单 | 本集编号 |
+|---|---|
+| tempted | 02 想喝 |
+| torn | 01 纠结 |
+| holding on | 03 忍住 |
+| resisted | 11 忍住了 |
+| lazy | 05 犯懒 |
+| sleepy | 08 熬夜困 |
+| proud | 04 得意 |
+| oops I did it anyway | 10 破功 |
+| cozy | 12 舒服 |
+| celebrating | 07 开心 |
+| （额外）| 06 深呼吸、09 求夸 |
 
 ## 文件
 - `svg/pet-XX-*.svg`：带循环小动作（SMIL，浏览器/WebView 可直接播放）

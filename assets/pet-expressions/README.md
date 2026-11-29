@@ -1,6 +1,6 @@
 # Pet 表情/动作集 v1（清新日系 C）
 
-沿用 Pet v2 的身体、耳朵、蝴蝶结与配色（柔粉 #FFE4E1 / 薄荷 #98D8C8 / 米白 #FFF5EE），10 个情绪覆盖：纠结、忍住、得意、犯懒，以及呼吸、开心、熬夜、求夸、破功。
+沿用 Pet v2 的身体、耳朵、蝴蝶结与配色（柔粉 #FFE4E1 / 薄荷 #98D8C8 / 米白 #FFF5EE），12 个情绪覆盖：纠结、忍住、忍住了（结果）、得意、犯懒，以及呼吸、开心、熬夜、舒服、求夸、破功。
 
 | # | 中文 | English | 文件 | 用途 |
 |---|------|---------|------|------|
@@ -14,6 +14,23 @@
 | 08 | 熬夜困 | Up too late | `svg/pet-08-sleepy.svg` | 夜间提醒「该睡了」/ 睡眠不足时的 Pet 状态 / 熬夜吐槽 |
 | 09 | 求夸 | Praise me | `svg/pet-09-praise-me.svg` | Threads「今天忍住了，夸我」/ 分享卡角落 / 提示用户记录 |
 | 10 | 破功 | Oops, it's ok | `svg/pet-10-oops.svg` | 「还是喝了」反馈页（不惩罚，配文：没关系）/ 自嘲类短视频 |
+| 11 | 忍住了 | Resisted it | `svg/pet-11-resisted.svg` | 冲动过去后的放松 / 「渴望像浪一样会过去」收尾镜头 / 紧接 03 忍住 之后 |
+| 12 | 舒服 | Cozy | `svg/pet-12-cozy.svg` | 睡前放松 / 睡眠达标结算 / Threads 夜间「今天也不错」 |
+
+## 与 Echo 人设文档的对应
+| Echo 清单 | 本集编号 |
+|---|---|
+| tempted | 02 想喝 |
+| torn | 01 纠结 |
+| holding on | 03 忍住 |
+| resisted | 11 忍住了 |
+| lazy | 05 犯懒 |
+| sleepy | 08 熬夜困 |
+| proud | 04 得意 |
+| oops I did it anyway | 10 破功 |
+| cozy | 12 舒服 |
+| celebrating | 07 开心 |
+| （额外）| 06 深呼吸、09 求夸 |
 
 ## 文件
 - `svg/pet-XX-*.svg`：带循环小动作（SMIL，浏览器/WebView 可直接播放）
