@@ -18,9 +18,8 @@ TOKEN=$(cat /home/ubuntu/.openclaw/workspace/.credentials/github.txt | tail -1)
 git config --global credential.helper store
 echo "https://${TOKEN}@github.com" > ~/.git-credentials
 
-# 或者直接在 URL 中使用
-git clone https://${TOKEN}@github.com/kuro-opc/repo-name.git
-git push https://${TOKEN}@github.com/kuro-opc/repo-name.git
+# 不要把 token 写进 URL 或 remote（会明文存进 .git/config）。只用上面的 credential helper。
+git clone https://github.com/<org>/<repo>.git
 ```
 
 **适用场景：**
