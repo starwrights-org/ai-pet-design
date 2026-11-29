@@ -50,6 +50,9 @@ def dots(x,y): return f'<g fill="#B5A3A3"><circle cx="{x}" cy="{y}" r="1.4"/><ci
 def nose_bubble(x,y): return f'<circle cx="{x}" cy="{y}" r="3.2" fill="{DROP}" opacity=".7" stroke="#fff" stroke-width=".8"/><circle cx="{x-1}" cy="{y-1}" r=".9" fill="#fff"/>'
 def zzz(x,y): return f'<text x="{x}" y="{y}" font-family="Noto Sans CJK SC, sans-serif" font-size="7" font-weight="700" fill="#B8A9D9">z</text><text x="{x+5}" y="{y-6}" font-family="Noto Sans CJK SC, sans-serif" font-size="9" font-weight="700" fill="#B8A9D9">Z</text>'
 def limb(x1,y1,x2,y2,w=6): return f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{FOOT}" stroke-width="{w}" stroke-linecap="round"/><circle cx="{x2}" cy="{y2}" r="4.6" fill="{FOOT}" stroke="#F2B8AE" stroke-width="1"/>'
+def armc(x1,y1,cx,cy,x2,y2,w=8): return (f'<path d="M{x1} {y1} Q{cx} {cy} {x2} {y2}" stroke="#FFC4BA" stroke-width="{w}" fill="none" stroke-linecap="round"/>'
+    f'<circle cx="{x2}" cy="{y2}" r="5.2" fill="#FFB5A8"/><circle cx="{x2}" cy="{y2+1.2}" r="2" fill="#F59A8E"/>'
+    f'<circle cx="{x2-2.6}" cy="{y2-2.4}" r="1" fill="#F59A8E"/><circle cx="{x2}" cy="{y2-3.4}" r="1" fill="#F59A8E"/><circle cx="{x2+2.6}" cy="{y2-2.4}" r="1" fill="#F59A8E"/>')
 def puff(x,y,s=1): return f'<g fill="#fff" stroke="#6FA8C2" stroke-width="1.2" opacity="1"><circle cx="{x}" cy="{y}" r="{2.6*s}"/><circle cx="{x+3*s}" cy="{y-1*s}" r="{2*s}"/><circle cx="{x+1.5*s}" cy="{y+1.8*s}" r="{1.8*s}"/></g>'
 
 def ears(rot=15,droop=0):
@@ -115,8 +118,8 @@ add("06-breathe","深呼吸","Deep breath","breathe",
     "呼吸动画主角（吸气放大、停顿、呼气缩小，循环 6 秒）/ 冥想计时页")
 # 7 开心
 add("07-cheer","开心","Cheer","jump",
-    shadow()+ears(25)+body()+feet()+limb(11,44,3,24,8).replace("rx=\"3.6\"","rx=\"4.4\"")+limb(53,44,61,24,8).replace("rx=\"3.6\"","rx=\"4.4\"")
-    +eye_arc_up(24)+eye_arc_up(40)+cheeks(.8)+m_open_tongue().replace(f'<ellipse cx="32" cy="45.5" rx="3" ry="2" fill="#FFB6A0"/>',f'<ellipse cx="32" cy="46.5" rx="3" ry="1.6" fill="#FFB6A0"/>')+spark(8,10,3,YEL)+spark(56,8,3.4,YEL)+spark(60,22,2,"#FFB6C1")+bow(),
+    shadow()+ears(25)+body()+feet()+armc(12,41,-1,38,1,27,8).replace("rx=\"3.6\"","rx=\"4.4\"")+armc(52,41,65,38,63,27,8).replace("rx=\"3.6\"","rx=\"4.4\"")
+    +eye_arc_up(24)+eye_arc_up(40)+cheeks(.8)+m_open_tongue().replace(f'<ellipse cx="32" cy="45.5" rx="3" ry="2" fill="#FFB6A0"/>',f'<ellipse cx="32" cy="46.5" rx="3" ry="1.6" fill="#FFB6A0"/>')+spark(8,10,3,YEL)+spark(56,8,3.4,YEL)+spark(66,10,2,"#FFB6C1")+bow(),
     "步数达标 / 睡眠拿满 / 里程碑弹窗")
 # 8 熬夜困
 add("08-sleepy","熬夜困","Up too late","nod",
